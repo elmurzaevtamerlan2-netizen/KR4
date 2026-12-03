@@ -1,0 +1,1 @@
+<script setup>import ItemCard from './ItemCard.vue';defineProps({items:Array});defineEmits(['remove','toggle'])</script><template><ItemCard v-for="item in items" :key="item.id" :item="item" @remove="$emit('remove',$event)" @toggle="$emit('toggle',$event)"/></template>

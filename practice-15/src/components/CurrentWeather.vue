@@ -1,0 +1,1 @@
+<script setup>import codes from '../data/weather_codes.json';defineProps({current:Object})</script><template><article><strong>{{current.temperature_2m}} °C</strong> — {{codes[current.weather_code]||'Код '+current.weather_code}} — Ветер {{current.wind_speed_10m}} км/ч</article></template>

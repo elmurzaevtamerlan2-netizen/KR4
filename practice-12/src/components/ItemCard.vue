@@ -1,0 +1,1 @@
+<script>export default{props:{item:Object},emits:['remove','toggle']}</script><template><article><strong>{{item.title}}</strong> — {{item.status==='done'?'Готово':'В работе'}} <button @click="$emit('toggle',item.id)">Статус</button><button @click="$emit('remove',item.id)">Удалить</button></article></template>

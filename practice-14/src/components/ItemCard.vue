@@ -1,0 +1,1 @@
+<script setup>defineProps({item:Object});defineEmits(['remove','toggle'])</script><template><article><strong>{{item.title}}</strong> — {{item.status==='done'?'Готово':'В работе'}} <button @click="$emit('toggle',item.id)">Статус</button><button @click="$emit('remove',item.id)">Удалить</button></article></template>

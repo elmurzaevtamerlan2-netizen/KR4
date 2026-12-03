@@ -1,0 +1,1 @@
+<script setup>import codes from '../data/weather_codes.json';defineProps({days:Array})</script><template><section><article v-for="day in days" :key="day.date"><strong>{{day.date}}</strong> {{day.min}}…{{day.max}} °C — {{codes[day.code]||'Код '+day.code}}</article></section></template>

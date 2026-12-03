@@ -1,0 +1,2 @@
+export function normalize(items){const seen=new Set();return (Array.isArray(items)?items:[]).filter(x=>x&&Number.isInteger(x.id)&&!seen.has(x.id)&&typeof x.title==='string'&&x.title.trim()&&seen.add(x.id)).map(x=>({...x,title:x.title.trim(),status:x.status==='done'?'done':'active'}))}
+export function filterItems(items,query,filter){return items.filter(x=>(filter==='all'||x.status===filter)&&x.title.toLowerCase().includes(query.trim().toLowerCase()))}
