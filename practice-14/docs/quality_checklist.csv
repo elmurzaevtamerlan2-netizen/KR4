@@ -1,0 +1,9 @@
+check,status
+stable key,implemented
+prop mutation,implemented
+normalization,implemented
+unit tests,added; execution pending
+static checks,added; execution pending
+production build,pending
+browser console,pending
+original dataset,pending
