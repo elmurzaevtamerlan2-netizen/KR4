@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {forecastUrl,normalizeForecast} from '../src/weather.js';
+const read=n=>JSON.parse(readFileSync(new URL('../src/data/'+n,import.meta.url)));
+const fields=read('api_fields.json'),mock=read('mock_forecast.json');
+test('URL uses selected coordinates',()=>{const url=forecastUrl({latitude:55.75,longitude:37.62},fields);assert.equal(url.searchParams.get('latitude'),'55.75');assert.equal(url.searchParams.get('daily'),fields.daily.join(','))});
+test('missing city',()=>assert.throws(()=>forecastUrl(null,fields)));
+test('offline forecast',()=>assert.equal(normalizeForecast(mock,fields).days.length,mock.daily.time.length));
+test('invalid API response',()=>assert.throws(()=>normalizeForecast({},fields)));
